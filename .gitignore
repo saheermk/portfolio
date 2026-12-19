@@ -43,3 +43,5 @@ video
 
 .next/
 out/
+.vinext/
+.cloudflare/

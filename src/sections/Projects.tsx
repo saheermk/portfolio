@@ -4,10 +4,7 @@ import { ProjectCard } from '../components/ProjectCard';
 import { Parallax } from '../components/Parallax';
 import { ScrollReveal } from '../components/ScrollReveal';
 
-import resultaImg from '../assets/projects/resulta.png';
-import bookoImg from '../assets/projects/booko.png';
-import shareFileImg from '../assets/projects/share-file.png';
-import noSleepImg from '../assets/projects/no-sleep.png';
+// Next.js serves /projects/*.png directly from public/
 
 export const STATIC_PROJECTS = [
   {
@@ -15,7 +12,7 @@ export const STATIC_PROJECTS = [
     title: 'Resulta',
     category: 'Web App',
     description: 'A school exam results platform that runs entirely in the browser, no server needed. Students type in their details and get results instantly, powered by Google Sheets as the data source. Hosted on Cloudflare Pages.',
-    image: resultaImg,
+    image: '/projects/resulta.png',
     stack: ['React 18', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Cloudflare Pages'],
     link: 'https://resulta.pages.dev',
     aspectRatio: 'wide' as const,
@@ -25,7 +22,7 @@ export const STATIC_PROJECTS = [
     title: 'Share File',
     category: 'Android / Networking',
     description: 'An Android app that lets you share files over Wi-Fi without needing the internet. Has a clean interface and can dig deep into your file system. Built from scratch in Kotlin.',
-    image: shareFileImg,
+    image: '/projects/share-file.png',
     stack: ['Kotlin', 'Jetpack Compose', 'Java Sockets'],
     link: 'https://github.com/saheermk/share-file',
     aspectRatio: 'tall' as const,
@@ -35,7 +32,7 @@ export const STATIC_PROJECTS = [
     title: 'Booko',
     category: 'Web Platform',
     description: 'A book management system for libraries and schools. Keeps track of the catalog, who borrowed what, and user accounts. Built to be simple enough for everyday use.',
-    image: bookoImg,
+    image: '/projects/booko.png',
     stack: ['React', 'Django', 'REST API', 'Tailwind CSS', 'PostgreSQL'],
     link: 'https://booko.pages.dev/',
     aspectRatio: 'square' as const,
@@ -45,7 +42,7 @@ export const STATIC_PROJECTS = [
     title: 'No Sleep',
     category: 'Android App',
     description: 'A small Android app that keeps your screen from going to sleep. That\'s it. Open source, no ads, does one thing well. Built with Kotlin and Jetpack Compose.',
-    image: noSleepImg,
+    image: '/projects/no-sleep.png',
     stack: ['Kotlin', 'Jetpack Compose', 'Android', 'Open Source'],
     link: 'https://github.com/saheermk/no-sleep',
     aspectRatio: 'square' as const,
@@ -55,7 +52,7 @@ export const STATIC_PROJECTS = [
     title: 'Agy CLI',
     category: 'Dev Tools',
     description: 'A command-line tool designed to streamline developer workflows and environment configuration. Open source and built entirely with Node.js and TypeScript.',
-    image: noSleepImg,
+    image: '/projects/no-sleep.png',
     stack: ['Node.js', 'TypeScript', 'CLI', 'Commander'],
     link: 'https://github.com/saheermk',
     aspectRatio: 'wide' as const,
@@ -172,8 +169,7 @@ export const Projects = () => {
                   href="/projects"
                   onClick={(e) => {
                     e.preventDefault();
-                    window.history.pushState({}, '', '/projects');
-                    window.dispatchEvent(new Event('popstate'));
+                    window.location.href = '/projects';
                   }}
                   className="group block relative overflow-hidden rounded-2xl mesh-glow-card card-neon-border h-full p-8 flex flex-col justify-center items-center gap-4 text-center cursor-pointer hover:shadow-[0_0_50px_rgba(255,77,0,0.25)] transition-all duration-700"
                 >

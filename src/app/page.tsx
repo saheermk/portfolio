@@ -12,6 +12,7 @@ import { siteConfig as staticConfig } from '../config/site';
 
 const Hero = dynamic(() => import('../sections/Hero').then((m) => m.Hero), {
   ssr: false,
+  loading: () => <div className="min-h-screen bg-blackbg" />,
 });
 
 export default function HomePage() {

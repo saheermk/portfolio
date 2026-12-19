@@ -166,8 +166,7 @@ export const Contact = ({ config }: ContactProps) => {
             onClick={(e) => {
               e.preventDefault();
               sessionStorage.setItem('scrollPosition', String(window.scrollY));
-              window.history.pushState({}, '', '/privacy');
-              window.dispatchEvent(new Event('popstate'));
+              window.location.href = '/privacy';
             }}
             className="hover:text-offwhite transition-colors cursor-pointer"
           >
@@ -178,8 +177,7 @@ export const Contact = ({ config }: ContactProps) => {
             onClick={(e) => {
               e.preventDefault();
               sessionStorage.setItem('scrollPosition', String(window.scrollY));
-              window.history.pushState({}, '', '/terms');
-              window.dispatchEvent(new Event('popstate'));
+              window.location.href = '/terms';
             }}
             className="hover:text-offwhite transition-colors cursor-pointer"
           >

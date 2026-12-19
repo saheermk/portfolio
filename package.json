@@ -7,7 +7,7 @@
     "dev": "next dev",
     "build": "next build",
     "lint": "eslint .",
-    "start": "next start",
+    "start": "npx serve@latest out",
     "dev:cf": "wrangler pages dev out --port 8788",
     "db:init": "wrangler d1 execute portfolio-db --local --file=./schema.sql",
     "db:init:prod": "wrangler d1 execute portfolio-db --remote --file=./schema.sql"
@@ -34,6 +34,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",
+    "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^24.10.1",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",

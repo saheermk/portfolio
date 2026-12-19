@@ -20,8 +20,7 @@ export const ProjectCard: React.FC<ProjectProps> = ({
       href={`/projects/${id}`}
       onClick={(e) => {
         e.preventDefault();
-        window.history.pushState({}, '', `/projects/${id}`);
-        window.dispatchEvent(new Event('popstate'));
+        window.location.href = `/projects/${id}`;
       }}
       whileHover="hover"
       initial="initial"

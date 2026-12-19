@@ -9,8 +9,7 @@ interface LegalPageProps {
 export const LegalPage: React.FC<LegalPageProps> = ({ type }) => {
   const handleBack = (e: React.MouseEvent) => {
     e.preventDefault();
-    window.history.pushState({}, '', '/');
-    window.dispatchEvent(new Event('popstate'));
+    window.location.href = '/';
 
     const saved = sessionStorage.getItem('scrollPosition');
     if (saved) {

@@ -61,8 +61,7 @@ export const AllProjects: React.FC = () => {
 
   const handleBack = (e: React.MouseEvent) => {
     e.preventDefault();
-    window.history.pushState({}, '', '/');
-    window.dispatchEvent(new Event('popstate'));
+    window.location.href = '/';
     
     // Scroll smoothly to projects section on home page
     setTimeout(() => {

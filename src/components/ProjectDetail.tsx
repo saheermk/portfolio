@@ -52,8 +52,7 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({ projectId, staticP
 
   const handleBack = (e: React.MouseEvent) => {
     e.preventDefault();
-    window.history.pushState({}, '', '/');
-    window.dispatchEvent(new Event('popstate'));
+    window.location.href = '/';
     
     // Smooth scroll to works section after transition
     setTimeout(() => {
