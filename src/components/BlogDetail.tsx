@@ -12,22 +12,26 @@ export const BlogDetail: React.FC<BlogDetailProps> = ({ slug }) => {
   const [article, setArticle] = useState<Article | null>(null);
   const [loading, setLoading] = useState(true);
 
-  const isFeaturedGuide = slug === 'why-professionals-need-a-website';
-  const professionGuide = PROFESSION_ARTICLES[slug];
+  const [resolvedSlug, setResolvedSlug] = useState(slug);
+  const isFeaturedGuide = resolvedSlug === 'why-professionals-need-a-website';
+  const professionGuide = PROFESSION_ARTICLES[resolvedSlug];
 
   useEffect(() => {
+    const pathSlug = window.location.pathname.replace(/^\/blog\//, '').replace(/\/$/, '');
+    const activeSlug = pathSlug || slug;
+    setResolvedSlug(activeSlug);
     window.scrollTo(0, 0);
-    if (isFeaturedGuide) {
+    if (activeSlug === 'why-professionals-need-a-website') {
       document.title = 'Why Every Professional Needs a Website in 2026 | Saheer MK';
       setLoading(false);
       return;
     }
-    if (professionGuide) {
-      document.title = professionGuide.metaTitle;
+    if (PROFESSION_ARTICLES[activeSlug]) {
+      document.title = PROFESSION_ARTICLES[activeSlug].metaTitle;
       setLoading(false);
       return;
     }
-    fetch(`/api/articles?slug=${encodeURIComponent(slug)}`)
+    fetch(`/api/articles?slug=${encodeURIComponent(activeSlug)}`)
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (data && data.title) {

@@ -23,8 +23,11 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({ projectId, staticP
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    const pathId = window.location.pathname.replace(/^\/projects\//, '').replace(/\/$/, '');
+    const activeId = pathId || projectId;
+
     // 1. First, search in the static fallbacks
-    const staticMatch = staticProjects.find((p) => p.id === projectId);
+    const staticMatch = staticProjects.find((p) => p.id === activeId);
     if (staticMatch) {
       setProject(staticMatch);
       setLoading(false);
@@ -37,7 +40,7 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({ projectId, staticP
         throw new Error('Failed to fetch projects');
       })
       .then((data: Project[]) => {
-        const match = data.find((p) => p.id === projectId);
+        const match = data.find((p) => p.id === activeId);
         if (match) {
           setProject(match);
         }
