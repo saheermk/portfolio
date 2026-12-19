@@ -179,16 +179,16 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({ projectId, staticP
           )}
         </motion.div>
 
-        {/* Content Columns */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 items-start">
-          {/* Metadata Sidebar */}
+        {/* Stacked Metadata + Full-Width Description */}
+        <div className="flex flex-col gap-10">
+          {/* Tech Stack & Live URL Top Bar */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.4 }}
-            className="md:col-span-1 flex flex-col gap-8 border-t border-white/5 pt-8"
+            className="flex flex-col md:flex-row md:items-start justify-between gap-8 border-t border-white/10 pt-8"
           >
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-2 flex-1">
               <span className="font-mono text-[10px] uppercase tracking-wider text-gray-500">Tech Stack</span>
               <div className="flex flex-wrap gap-2 mt-1">
                 {project.stack && project.stack.map((tech) => (
@@ -203,7 +203,7 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({ projectId, staticP
             </div>
 
             {project.link && (
-              <div className="flex flex-col gap-2">
+              <div className="flex flex-col gap-2 shrink-0">
                 <span className="font-mono text-[10px] uppercase tracking-wider text-gray-500">Live URL</span>
                 <a
                   href={project.link}
@@ -225,12 +225,12 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({ projectId, staticP
             )}
           </motion.div>
 
-          {/* Project Details Description */}
+          {/* Project Details Description (Full Width) */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.5 }}
-            className="md:col-span-2 flex flex-col gap-6 border-t border-white/5 pt-8"
+            className="flex flex-col gap-6 border-t border-white/10 pt-8"
           >
             <span className="font-mono text-[10px] uppercase tracking-wider text-gray-500">Overview</span>
             <div className="font-sans text-gray-300 text-lg leading-relaxed whitespace-pre-wrap">
