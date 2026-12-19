@@ -345,11 +345,21 @@ export const AdminArticlesTab: React.FC<AdminArticlesTabProps> = ({ password, on
               slug: 'why-professionals-need-a-website',
               title: 'Why Every Professional Needs a Website in 2026',
               tag: 'FEATURED GUIDE',
+              excerpt:
+                'A data-backed breakdown of why digital marketers, graphic designers, video editors, photographers, and consultants convert more clients with an owned website.',
+              content:
+                '# Why Every Professional Needs a Website in 2026\n\nRelying only on Instagram, LinkedIn, or Behance means building your career on rented land. Edit this article here to customize it in D1.',
+              tags: ['Digital Marketing', 'Graphic Design', 'Video Editing', 'SEO'],
             },
             ...ALL_PROFESSION_ARTICLES.map((g) => ({
               slug: g.slug,
               title: g.title,
               tag: g.profession.toUpperCase(),
+              excerpt: g.excerpt,
+              content: g.sections
+                .map((s) => `## ${s.heading}\n\n${s.paragraphs.join('\n\n')}`)
+                .join('\n\n'),
+              tags: g.tags,
             })),
           ].map((guide) => (
             <div
@@ -378,6 +388,23 @@ export const AdminArticlesTab: React.FC<AdminArticlesTabProps> = ({ password, on
                 >
                   View
                 </a>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setEditingId(null);
+                    setTitle(guide.title);
+                    setSlug(guide.slug);
+                    setExcerpt(guide.excerpt);
+                    setContent(guide.content);
+                    setContentMode('normal');
+                    setTags(guide.tags.join(', '));
+                    setPublished(true);
+                    setIsEditing(true);
+                  }}
+                  className="px-3 py-1.5 text-xs font-mono border border-white/15 text-offwhite/80 hover:border-accent hover:text-accent rounded-sm"
+                >
+                  Edit
+                </button>
               </div>
             </div>
           ))}
