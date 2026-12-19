@@ -3,6 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { AdminArticlesTab } from './AdminArticlesTab';
 import { AdminMessagesTab } from './AdminMessagesTab';
+import { ShareButton } from './ShareButton';
 
 interface Project {
   id: string;
@@ -190,8 +191,28 @@ export const AdminPanel = () => {
 
     const reader = new FileReader();
     reader.onloadend = () => {
-      setProjImg(reader.result as string);
-      showToast('Image uploaded and converted', 'success');
+      const dataUrl = reader.result as string;
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = img.naturalWidth;
+        canvas.height = img.naturalHeight;
+        const ctx = canvas.getContext('2d');
+        if (ctx) {
+          ctx.drawImage(img, 0, 0);
+          const webpDataUrl = canvas.toDataURL('image/webp', 0.85);
+          setProjImg(webpDataUrl);
+          showToast('Image converted to WebP', 'success');
+        } else {
+          setProjImg(dataUrl);
+          showToast('Image uploaded', 'success');
+        }
+      };
+      img.onerror = () => {
+        setProjImg(dataUrl);
+        showToast('Image uploaded', 'success');
+      };
+      img.src = dataUrl;
     };
     reader.readAsDataURL(file);
   };
@@ -636,6 +657,7 @@ export const AdminPanel = () => {
                             >
                               Edit
                             </button>
+                            <ShareButton url={`/projects/${proj.id}`} title={proj.title} />
                             <button
                               onClick={() => setProjectToDelete(proj.id)}
                               className="flex-1 bg-red-500/10 hover:bg-red-500/20 text-red-400 border border-red-500/20 font-mono text-xs py-2 rounded-lg cursor-pointer transition-colors"

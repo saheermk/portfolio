@@ -1,6 +1,7 @@
 'use client';
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
+import { ShareButton } from './ShareButton';
 
 interface Project {
   id: string;
@@ -132,14 +133,17 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({ projectId, staticP
           >
             {project.category}
           </motion.span>
-          <motion.h1
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="font-serif text-5xl md:text-7xl font-bold leading-tight"
-          >
-            {project.title}
-          </motion.h1>
+          <div className="flex flex-wrap items-center gap-4">
+            <motion.h1
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="font-serif text-5xl md:text-7xl font-bold leading-tight"
+            >
+              {project.title}
+            </motion.h1>
+            <ShareButton url={`/projects/${project.id}`} title={project.title} />
+          </div>
         </div>
 
         {/* Main Banner Image */}

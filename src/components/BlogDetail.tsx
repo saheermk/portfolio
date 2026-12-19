@@ -3,6 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { type Article, normalTextToHtml, sanitizeHtml } from '../utils/articleFormat';
 import { ProfessionWebsiteArticle } from './ProfessionWebsiteArticle';
 import { PROFESSION_ARTICLES, ALL_PROFESSION_ARTICLES } from '../data/professionArticles';
+import { ShareButton } from './ShareButton';
 
 interface BlogDetailProps {
   slug: string;
@@ -91,12 +92,15 @@ export const BlogDetail: React.FC<BlogDetailProps> = ({ slug }) => {
           >
             ← All Articles
           </a>
-          <a
-            href="/"
-            className="font-mono text-xs uppercase tracking-[0.2em] text-offwhite hover:text-accent transition-colors"
-          >
-            Saheer MK
-          </a>
+          <div className="flex items-center gap-4">
+            <ShareButton url={`/blog/${resolvedSlug}`} title={professionGuide?.title || article?.title || 'Blog Article'} />
+            <a
+              href="/"
+              className="font-mono text-xs uppercase tracking-[0.2em] text-offwhite hover:text-accent transition-colors"
+            >
+              Saheer MK
+            </a>
+          </div>
         </div>
       </header>
 

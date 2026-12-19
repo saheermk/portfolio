@@ -1,6 +1,8 @@
 'use client';
 import React, { useState, useEffect } from 'react';
 import { type Article, normalTextToHtml, sanitizeHtml } from '../utils/articleFormat';
+import { ALL_PROFESSION_ARTICLES } from '../data/professionArticles';
+import { ShareButton } from './ShareButton';
 
 interface AdminArticlesTabProps {
   password: string;
@@ -335,12 +337,51 @@ export const AdminArticlesTab: React.FC<AdminArticlesTabProps> = ({ password, on
         </form>
       ) : loading ? (
         <p className="text-xs font-mono text-offwhite/50">Loading articles...</p>
-      ) : articles.length === 0 ? (
-        <div className="p-8 border border-white/10 rounded-sm text-center text-sm text-offwhite/60">
-          No articles yet. Click &ldquo;+ New Article&rdquo; to write your first post.
-        </div>
       ) : (
         <div className="space-y-3">
+          {/* Built-in Static SEO Guides */}
+          {[
+            {
+              slug: 'why-professionals-need-a-website',
+              title: 'Why Every Professional Needs a Website in 2026',
+              tag: 'FEATURED GUIDE',
+            },
+            ...ALL_PROFESSION_ARTICLES.map((g) => ({
+              slug: g.slug,
+              title: g.title,
+              tag: g.profession.toUpperCase(),
+            })),
+          ].map((guide) => (
+            <div
+              key={guide.slug}
+              className="p-4 border border-white/10 bg-white/[0.02] rounded-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+            >
+              <div className="space-y-1">
+                <div className="flex items-center gap-2">
+                  <h3 className="font-serif text-lg text-offwhite">{guide.title}</h3>
+                  <span className="px-2 py-0.5 text-[10px] font-mono uppercase bg-accent/20 text-accent rounded-sm">
+                    Built-in
+                  </span>
+                  <span className="px-2 py-0.5 text-[10px] font-mono uppercase bg-white/5 text-offwhite/60 rounded-sm">
+                    {guide.tag}
+                  </span>
+                </div>
+                <p className="text-xs font-mono text-offwhite/50">/blog/{guide.slug}</p>
+              </div>
+              <div className="flex items-center gap-2">
+                <ShareButton url={`/blog/${guide.slug}`} title={guide.title} />
+                <a
+                  href={`/blog/${guide.slug}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="px-3 py-1.5 text-xs font-mono border border-white/15 text-offwhite/70 hover:text-offwhite rounded-sm"
+                >
+                  View
+                </a>
+              </div>
+            </div>
+          ))}
+
           {articles.map((art) => (
             <div
               key={art.id}
@@ -365,6 +406,7 @@ export const AdminArticlesTab: React.FC<AdminArticlesTabProps> = ({ password, on
                 <p className="text-xs font-mono text-offwhite/50">/blog/{art.slug}</p>
               </div>
               <div className="flex items-center gap-2">
+                <ShareButton url={`/blog/${art.slug}`} title={art.title} />
                 <a
                   href={`/blog/${art.slug}`}
                   target="_blank"
