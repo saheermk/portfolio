@@ -1,3 +1,4 @@
+'use client';
 import { useRef, useState, useEffect } from 'react';
 import { ProjectCard } from '../components/ProjectCard';
 import { Parallax } from '../components/Parallax';
@@ -107,7 +108,7 @@ export const Projects = () => {
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-16">
             <ScrollReveal direction="left" distance={60}>
               <div className="flex flex-col gap-2">
-                <p className="font-mono text-accent text-xs uppercase tracking-widest">Portfolio // Works</p>
+                <p className="font-mono text-accent text-xs uppercase tracking-widest">Selected Works</p>
                 <h2 className="font-black text-6xl md:text-[80px] leading-[70px] font-impact text-offwhite uppercase">
                   SELECTED WORKS
                 </h2>

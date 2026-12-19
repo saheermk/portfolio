@@ -1,3 +1,5 @@
+'use client';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Parallax } from '../components/Parallax';
 import { ScrollReveal } from '../components/ScrollReveal';
@@ -13,6 +15,36 @@ interface ContactProps {
 }
 
 export const Contact = ({ config }: ContactProps) => {
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [subject, setSubject] = useState('');
+  const [message, setMessage] = useState('');
+  const [sending, setSending] = useState(false);
+  const [status, setStatus] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+
+  const handleContactSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!name.trim() || !email.trim() || !message.trim()) return;
+    setSending(true);
+    setStatus(null);
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, subject, message }),
+      });
+      if (!res.ok) throw new Error('Failed to send message');
+      setStatus({ type: 'success', text: 'Message sent! I will get back to you soon.' });
+      setName('');
+      setEmail('');
+      setSubject('');
+      setMessage('');
+    } catch {
+      setStatus({ type: 'error', text: 'Could not send message right now. Please email directly.' });
+    } finally {
+      setSending(false);
+    }
+  };
   return (
     <section id="contact" className="pt-24 md:pt-48 pb-8 px-6 md:px-16 lg:px-24 bg-accent relative overflow-hidden z-[100]">
       {/* Animated marquee text background */}
@@ -62,6 +94,65 @@ export const Contact = ({ config }: ContactProps) => {
             </motion.div>
           </ScrollReveal>
         </Parallax>
+      </div>
+
+      {/* Standard Contact Form */}
+      <div className="max-w-7xl mx-auto mt-16 relative z-10">
+        <form
+          onSubmit={handleContactSubmit}
+          className="bg-black/25 backdrop-blur-sm border border-white/15 rounded-2xl p-6 md:p-8 grid md:grid-cols-2 gap-4"
+        >
+          <div className="md:col-span-2 mb-1">
+            <h3 className="font-mono text-xs uppercase tracking-widest text-offwhite">
+              Send a Message
+            </h3>
+          </div>
+          <input
+            type="text"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            placeholder="Your Name *"
+            required
+            className="bg-black/40 border border-white/15 rounded-lg px-4 py-3 text-sm text-white placeholder:text-white/50 focus:outline-none focus:border-white"
+          />
+          <input
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="Your Email *"
+            required
+            className="bg-black/40 border border-white/15 rounded-lg px-4 py-3 text-sm text-white placeholder:text-white/50 focus:outline-none focus:border-white"
+          />
+          <input
+            type="text"
+            value={subject}
+            onChange={(e) => setSubject(e.target.value)}
+            placeholder="Subject"
+            className="md:col-span-2 bg-black/40 border border-white/15 rounded-lg px-4 py-3 text-sm text-white placeholder:text-white/50 focus:outline-none focus:border-white"
+          />
+          <textarea
+            rows={4}
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
+            placeholder="Your Message *"
+            required
+            className="md:col-span-2 bg-black/40 border border-white/15 rounded-lg px-4 py-3 text-sm text-white placeholder:text-white/50 focus:outline-none focus:border-white"
+          />
+          <div className="md:col-span-2 flex flex-wrap items-center justify-between gap-4">
+            <button
+              type="submit"
+              disabled={sending}
+              className="px-8 py-3 bg-black text-white font-mono text-xs uppercase tracking-widest rounded-full hover:bg-white hover:text-black transition-colors disabled:opacity-50 cursor-pointer"
+            >
+              {sending ? 'Sending...' : 'Send Message'}
+            </button>
+            {status && (
+              <p className={`font-mono text-xs ${status.type === 'success' ? 'text-emerald-200' : 'text-red-200'}`}>
+                {status.text}
+              </p>
+            )}
+          </div>
+        </form>
       </div>
 
       {/* Sub-footer for legal compliance and copyright */}

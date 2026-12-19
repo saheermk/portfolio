@@ -25,6 +25,31 @@ CREATE TABLE IF NOT EXISTS site_config (
   value TEXT NOT NULL
 );
 
+-- 4. Articles / Blog table
+CREATE TABLE IF NOT EXISTS articles (
+  id TEXT PRIMARY KEY,
+  slug TEXT UNIQUE NOT NULL,
+  title TEXT NOT NULL,
+  excerpt TEXT NOT NULL,
+  content TEXT NOT NULL,
+  content_mode TEXT NOT NULL DEFAULT 'normal', -- 'normal' | 'html'
+  cover_image TEXT DEFAULT '',
+  tags_json TEXT NOT NULL DEFAULT '[]',
+  published INTEGER NOT NULL DEFAULT 1,
+  created_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);
+
+-- 5. Contact Messages table
+CREATE TABLE IF NOT EXISTS messages (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  email TEXT NOT NULL,
+  subject TEXT DEFAULT '',
+  message TEXT NOT NULL,
+  created_at TEXT NOT NULL
+);
+
 -- Seed Data
 
 -- Projects Seeds

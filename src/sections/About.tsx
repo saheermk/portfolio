@@ -1,3 +1,4 @@
+'use client';
 import { useState, useEffect } from 'react';
 import { Parallax } from '../components/Parallax';
 import { ScrollReveal } from '../components/ScrollReveal';
@@ -8,11 +9,20 @@ const STATIC_SKILLS = [
   'Kotlin', 'Jetpack Compose', 'Vite'
 ];
 
+import { siteConfig as fallbackConfig } from '../config/site';
+
 interface AboutProps {
   config: {
     name: string;
     shortName: string;
     role: string;
+    about?: {
+      heading?: string;
+      bio1?: string;
+      bio2?: string;
+      bio3?: string;
+      whatIBuild?: string;
+    };
   };
 }
 
@@ -45,10 +55,9 @@ export const About = ({ config }: AboutProps) => {
             {/* Section label */}
             <ScrollReveal delay={0}>
               <div className="flex flex-col gap-2 mb-8">
-                <p className="font-mono text-accent text-xs uppercase tracking-widest font-bold">About // {config.shortName}</p>
+                <p className="font-mono text-accent text-xs uppercase tracking-widest font-bold">About</p>
                 <h2 className="font-black text-5xl md:text-[60px] leading-[1.1] font-impact text-offwhite uppercase tracking-tight">
-                  I build things <br />
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-accent to-orange-400">that actually work.</span>
+                  {config.about?.heading || fallbackConfig.about.heading}
                 </h2>
               </div>
             </ScrollReveal>
@@ -56,19 +65,13 @@ export const About = ({ config }: AboutProps) => {
             {/* Bio paragraphs — each fades up with stagger */}
             <div className="flex flex-col gap-6 text-gray-400 font-sans text-lg leading-relaxed">
               <ScrollReveal delay={0.1}>
-                <p>
-                  I'm <strong className="text-white font-medium">{config.name}</strong>, a BCA student and freelance full stack developer from Kerala, India. I've been writing code and building things for the web for a few years now.
-                </p>
+                <p>{config.about?.bio1 || fallbackConfig.about.bio1}</p>
               </ScrollReveal>
               <ScrollReveal delay={0.2}>
-                <p>
-                  I mostly work with <strong className="text-white font-medium">React on the frontend, Django on the backend</strong>, TypeScript throughout, and React Native when something needs to be on mobile. I like writing code that's straightforward to maintain and doesn't break when you look at it wrong.
-                </p>
+                <p>{config.about?.bio2 || fallbackConfig.about.bio2}</p>
               </ScrollReveal>
               <ScrollReveal delay={0.3}>
-                <p>
-                  When I'm not coding, I'm usually reading about science, tinkering with side projects, or just thinking about how stuff works.
-                </p>
+                <p>{config.about?.bio3 || fallbackConfig.about.bio3}</p>
               </ScrollReveal>
             </div>
           </Parallax>
@@ -83,7 +86,7 @@ export const About = ({ config }: AboutProps) => {
                   What I build
                 </h3>
                 <p className="text-gray-400 leading-relaxed font-sans text-lg">
-                  Web apps, APIs, mobile apps, dashboards, landing pages, internal tools, basically if it runs in a browser or on a phone, I've probably built something like it.
+                  {config.about?.whatIBuild || fallbackConfig.about.whatIBuild}
                 </p>
               </div>
             </ScrollReveal>

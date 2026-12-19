@@ -10,6 +10,11 @@ import { AdminPanel } from './components/AdminPanel';
 import { ProjectDetail } from './components/ProjectDetail';
 import { AllProjects } from './components/AllProjects';
 import { LegalPage } from './components/LegalPage';
+import { AboutPage } from './components/AboutPage';
+import { LocationSEOPage } from './components/LocationSEOPage';
+import { BlogList } from './components/BlogList';
+import { BlogDetail } from './components/BlogDetail';
+import { LOCATION_PAGES } from './data/locations';
 import { siteConfig as staticConfig } from './config/site';
 
 function App() {
@@ -30,6 +35,12 @@ function App() {
   const isAllProjects = currentPath === '/projects';
   const isPrivacy = currentPath === '/privacy';
   const isTerms = currentPath === '/terms';
+  const isAbout = currentPath === '/about';
+  const isBlogList = currentPath === '/blog';
+  const isBlogDetail = currentPath.startsWith('/blog/');
+  const blogSlug = isBlogDetail ? currentPath.replace('/blog/', '') : null;
+  const locationSlug = currentPath.replace(/^\//, '').toLowerCase();
+  const isLocationPage = Boolean(LOCATION_PAGES[locationSlug]);
   const isProjectDetail = currentPath.startsWith('/projects/');
   const projectDetailId = isProjectDetail ? currentPath.replace('/projects/', '') : null;
 
@@ -53,7 +64,7 @@ function App() {
 
   useEffect(() => {
     // Only initialize smooth scroll for landing page, not sub-views
-    if (isAdmin || isProjectDetail || isAllProjects || isPrivacy || isTerms) return;
+    if (isAdmin || isProjectDetail || isAllProjects || isPrivacy || isTerms || isAbout || isBlogList || isBlogDetail || isLocationPage) return;
 
     const lenis = new Lenis({
       duration: 1.2,
@@ -98,6 +109,42 @@ function App() {
     };
     requestAnimationFrame(animation);
   };
+
+  if (isAbout) {
+    return (
+      <div className="bg-blackbg min-h-screen text-offwhite font-sans selection:bg-accent selection:text-white">
+        <CursorSpotlight />
+        <AboutPage />
+      </div>
+    );
+  }
+
+  if (isLocationPage) {
+    return (
+      <div className="bg-blackbg min-h-screen text-offwhite font-sans selection:bg-accent selection:text-white">
+        <CursorSpotlight />
+        <LocationSEOPage slug={locationSlug} />
+      </div>
+    );
+  }
+
+  if (isBlogList) {
+    return (
+      <div className="bg-blackbg min-h-screen text-offwhite font-sans selection:bg-accent selection:text-white">
+        <CursorSpotlight />
+        <BlogList />
+      </div>
+    );
+  }
+
+  if (isBlogDetail && blogSlug) {
+    return (
+      <div className="bg-blackbg min-h-screen text-offwhite font-sans selection:bg-accent selection:text-white">
+        <CursorSpotlight />
+        <BlogDetail slug={blogSlug} />
+      </div>
+    );
+  }
 
   if (isAdmin) {
     return (

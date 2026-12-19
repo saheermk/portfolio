@@ -40,3 +40,6 @@ video
 .wrangler/
 .dev.vars
 
+
+.next/
+out/

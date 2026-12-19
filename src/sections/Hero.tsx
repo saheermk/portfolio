@@ -1,3 +1,4 @@
+'use client';
 import { useRef, useEffect, useState, Suspense } from 'react';
 import { motion, AnimatePresence, useScroll, useTransform, MotionValue } from 'framer-motion';
 import { Canvas, useFrame } from '@react-three/fiber';
@@ -5,6 +6,7 @@ import { MeshDistortMaterial, Sphere, Stars, Float } from '@react-three/drei';
 import * as THREE from 'three';
 import { Parallax } from '../components/Parallax';
 import { DownloadCVButton } from '../components/DownloadCVButton';
+import { siteConfig as fallbackConfig } from '../config/site';
 
 const greetings = ["നമസ്കാരം", "Hello", "Bonjour", "Hola", "Ciao", "Hallo", "こんにちは", "안녕하세요", "你好", "Привет", "مرحباً", "नमस्ते", "Welcome"];
 
@@ -217,6 +219,10 @@ interface HeroProps {
     shortName: string;
     role: string;
     cvUrl?: string;
+    hero?: {
+      intro?: string;
+      stackNote?: string;
+    };
   };
 }
 
@@ -378,10 +384,10 @@ export const Hero = ({ config }: HeroProps) => {
             >
               <div className="flex flex-col gap-6 max-w-2xl">
                 <p className="font-sans font-normal text-lg md:text-xl leading-relaxed text-gray-300">
-                  <strong className="text-white font-semibold">I'm a freelance {config.role} from Kerala, India.</strong> I build web and mobile apps that work well, load fast, and don't fall apart six months later.
+                  {config.hero?.intro || fallbackConfig.hero.intro}
                 </p>
                 <p className="font-sans font-normal text-base md:text-lg leading-relaxed text-gray-400">
-                  I mostly work with <strong>React on the frontend, Django on the backend</strong>, TypeScript throughout, and React Native when something needs to run on phones. Landing pages, dashboards, full platforms, whatever the project needs.
+                  {config.hero?.stackNote || fallbackConfig.hero.stackNote}
                 </p>
                 <div className="mt-2">
                   <DownloadCVButton cvUrl={config.cvUrl} />

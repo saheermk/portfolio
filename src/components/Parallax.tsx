@@ -1,3 +1,4 @@
+'use client';
 import { useRef } from "react";
 import { motion, useScroll, useTransform, useSpring, useReducedMotion } from "framer-motion";
 
