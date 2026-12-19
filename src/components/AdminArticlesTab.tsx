@@ -73,6 +73,40 @@ export const AdminArticlesTab: React.FC<AdminArticlesTabProps> = ({ password, on
     setIsEditing(true);
   };
 
+  const handleCoverUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (file.size > 2 * 1024 * 1024) {
+      onToast('Image size exceeds 2MB limit', 'error');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      const dataUrl = reader.result as string;
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = img.naturalWidth;
+        canvas.height = img.naturalHeight;
+        const ctx = canvas.getContext('2d');
+        if (ctx) {
+          ctx.drawImage(img, 0, 0);
+          setCoverImage(canvas.toDataURL('image/webp', 0.85));
+          onToast('Cover image converted to WebP', 'success');
+        } else {
+          setCoverImage(dataUrl);
+          onToast('Cover image uploaded', 'success');
+        }
+      };
+      img.onerror = () => {
+        setCoverImage(dataUrl);
+        onToast('Cover image uploaded', 'success');
+      };
+      img.src = dataUrl;
+    };
+    reader.readAsDataURL(file);
+  };
+
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!title.trim() || !content.trim()) {
@@ -205,7 +239,7 @@ export const AdminArticlesTab: React.FC<AdminArticlesTabProps> = ({ password, on
             </div>
             <div>
               <label className="block text-xs font-mono text-offwhite/70 mb-1.5">
-                Cover Image URL (optional)
+                Cover Image (URL or Upload WebP)
               </label>
               <input
                 type="text"
@@ -213,6 +247,12 @@ export const AdminArticlesTab: React.FC<AdminArticlesTabProps> = ({ password, on
                 onChange={(e) => setCoverImage(e.target.value)}
                 placeholder="/avatar.webp or https://..."
                 className="w-full px-3 py-2 bg-blackbg border border-white/15 rounded-sm text-sm text-offwhite focus:border-accent focus:outline-none"
+              />
+              <input
+                type="file"
+                accept="image/*"
+                onChange={handleCoverUpload}
+                className="mt-2 block w-full text-xs font-mono text-offwhite/60 file:mr-3 file:py-1 file:px-3 file:rounded-sm file:border file:border-white/15 file:text-xs file:font-mono file:bg-white/5 file:text-offwhite hover:file:border-accent cursor-pointer"
               />
             </div>
           </div>
