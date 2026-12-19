@@ -20,7 +20,10 @@ export const ProjectCard: React.FC<ProjectProps> = ({
       href={`/projects/${id}`}
       onClick={(e) => {
         e.preventDefault();
-        window.location.href = `/projects/${id}`;
+        const staticIds = ['resulta', 'share-file', 'booko', 'no-sleep'];
+        window.location.href = staticIds.includes(id)
+          ? `/projects/${id}`
+          : `/projects/view?id=${encodeURIComponent(id)}`;
       }}
       whileHover="hover"
       initial="initial"

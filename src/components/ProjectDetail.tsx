@@ -24,8 +24,9 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({ projectId, staticP
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    const queryId = new URLSearchParams(window.location.search).get('id');
     const pathId = window.location.pathname.replace(/^\/projects\//, '').replace(/\/$/, '');
-    const activeId = pathId || projectId;
+    const activeId = queryId || (pathId && pathId !== 'view' ? pathId : projectId);
 
     // 1. First, search in the static fallbacks
     const staticMatch = staticProjects.find((p) => p.id === activeId);
