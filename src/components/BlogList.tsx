@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import type { Article } from '../utils/articleFormat';
 import { ALL_PROFESSION_ARTICLES } from '../data/professionArticles';
+import { GallerySkeleton } from './Skeletons';
 
 export const BlogList = () => {
   const [articles, setArticles] = useState<Article[]>([]);
@@ -56,7 +57,7 @@ export const BlogList = () => {
         </div>
 
         {loading ? (
-          <p className="font-mono text-xs text-offwhite/50">Loading articles...</p>
+          <GallerySkeleton />
         ) : (
           <div className="grid md:grid-cols-2 gap-6">
             {/* Featured Interactive Guide */}

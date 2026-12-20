@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ShareButton } from './ShareButton';
+import { ProjectDetailSkeleton } from './Skeletons';
 
 interface Project {
   id: string;
@@ -70,8 +71,8 @@ export const ProjectDetail: React.FC<ProjectDetailProps> = ({ projectId, staticP
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-blackbg flex items-center justify-center font-mono text-xs text-gray-500 uppercase tracking-widest">
-        Loading project details...
+      <div className="min-h-screen bg-blackbg text-offwhite">
+        <ProjectDetailSkeleton />
       </div>
     );
   }

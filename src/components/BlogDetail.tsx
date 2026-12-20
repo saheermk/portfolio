@@ -4,6 +4,7 @@ import { type Article, normalTextToHtml, sanitizeHtml } from '../utils/articleFo
 import { ProfessionWebsiteArticle } from './ProfessionWebsiteArticle';
 import { PROFESSION_ARTICLES, ALL_PROFESSION_ARTICLES } from '../data/professionArticles';
 import { ShareButton } from './ShareButton';
+import { BlogDetailSkeleton } from './Skeletons';
 
 interface BlogDetailProps {
   slug: string;
@@ -106,7 +107,7 @@ export const BlogDetail: React.FC<BlogDetailProps> = ({ slug }) => {
 
       <main className="max-w-3xl mx-auto px-6 py-16 md:py-24">
         {loading ? (
-          <p className="font-mono text-xs text-offwhite/50">Loading article...</p>
+          <BlogDetailSkeleton />
         ) : isFeaturedGuide ? (
           <article className="space-y-8">
             <div className="space-y-4 border-b border-white/10 pb-8">
