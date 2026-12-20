@@ -20,7 +20,7 @@ export const ProjectCard: React.FC<ProjectProps> = ({
       href={`/projects/${id}`}
       onClick={(e) => {
         e.preventDefault();
-        const staticIds = ['resulta', 'share-file', 'booko', 'no-sleep'];
+        const staticIds = ['resulta', 'share-file', 'booko', 'no-sleep', 'bolco-erp-seva', 'quiz-maker'];
         window.location.href = staticIds.includes(id)
           ? `/projects/${id}`
           : `/projects/view?id=${encodeURIComponent(id)}`;

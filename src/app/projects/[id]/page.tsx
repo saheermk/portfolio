@@ -3,7 +3,7 @@ import { STATIC_PROJECTS } from '../../../sections/Projects';
 import { CursorSpotlight } from '../../../components/CursorSpotlight';
 
 export function generateStaticParams() {
-  return ['resulta', 'share-file', 'booko', 'no-sleep'].map((id) => ({ id }));
+  return ['resulta', 'share-file', 'booko', 'no-sleep', 'bolco-erp-seva', 'quiz-maker'].map((id) => ({ id }));
 }
 
 export default async function ProjectDetailRoute({
