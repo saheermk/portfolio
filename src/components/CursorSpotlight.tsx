@@ -3,8 +3,8 @@ import { useEffect } from 'react';
 import { motion, useSpring, useMotionTemplate } from 'framer-motion';
 
 export const CursorSpotlight = () => {
-  const springX = useSpring(0, { stiffness: 50, damping: 20 });
-  const springY = useSpring(0, { stiffness: 50, damping: 20 });
+  const springX = useSpring(-600, { stiffness: 180, damping: 32, mass: 0.5 });
+  const springY = useSpring(-600, { stiffness: 180, damping: 32, mass: 0.5 });
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
@@ -12,7 +12,7 @@ export const CursorSpotlight = () => {
       springY.set(e.clientY);
     };
 
-    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
     return () => window.removeEventListener('mousemove', handleMouseMove);
   }, [springX, springY]);
 
